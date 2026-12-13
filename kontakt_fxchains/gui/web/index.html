@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="36" rx="9" class="logo-bg"/>
+      <rect x="10" y="10" width="6" height="20" rx="1.5" class="logo-key"/>
+      <rect x="17" y="10" width="6" height="20" rx="1.5" class="logo-key"/>
+      <rect x="24" y="10" width="6" height="20" rx="1.5" class="logo-key"/>
+      <rect x="14" y="10" width="4" height="12" rx="1" class="logo-black"/>
+      <rect x="22" y="10" width="4" height="12" rx="1" class="logo-black"/>
+    </svg>
+    <div>
+      <h1 data-t="app_title"></h1>
+      <p class="muted" data-t="subtitle"></p>
+    </div>
+  </header>
+
+  <div id="loading" class="loading" aria-hidden="true"><div class="spinner"></div></div>
+
+  <section id="setup" class="screen hidden">
+    <div class="card">
+      <div class="label" data-t="found"></div>
+      <div class="row">
+        <span class="status" id="kontakt-status"></span>
+        <span class="grow" id="kontakt-label"></span>
+        <button class="link" id="kontakt-change" data-t="change"></button>
+      </div>
+      <div class="row">
+        <span class="status" id="reaper-status"></span>
+        <span class="grow" id="reaper-label"></span>
+        <button class="link" id="reaper-change" data-t="change"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label-row">
+        <span class="label" id="libraries-title"></span>
+        <span><button class="link" id="select-all" data-t="select_all"></button>
+          <button class="link" id="select-none" data-t="select_none"></button></span>
+      </div>
+      <input type="search" id="library-search" class="search hidden" autocomplete="off">
+      <div id="libraries" class="libraries"></div>
+    </div>
+
+    <p id="estimate" class="muted center"></p>
+    <p id="error" class="error hidden"></p>
+    <button id="add" class="primary" data-t="add"></button>
+    <label class="toggle">
+      <input type="checkbox" id="autoupdate">
+      <span class="switch"></span>
+      <span data-t="autoupdate"></span>
+    </label>
+  </section>
+
+  <section id="running" class="screen hidden">
+    <h2 data-t="adding"></h2>
+    <div class="counter"><span id="done">0</span> <span class="muted"><span data-t="of"></span> <span id="total">0</span></span></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <p id="eta" class="muted"></p>
+    <div class="label" data-t="now"></div>
+    <p id="current" class="current"></p>
+    <div id="library-progress" class="library-progress"></div>
+    <div class="buttons">
+      <button id="minimize" data-t="minimize"></button>
+      <button id="pause" data-t="pause"></button>
+    </div>
+  </section>
+
+  <section id="paused" class="screen hidden">
+    <h2 data-t="paused"></h2>
+    <div class="counter"><span id="paused-done">0</span> <span class="muted"><span data-t="of"></span> <span id="paused-total">0</span></span></div>
+    <div class="bar"><div id="paused-fill"></div></div>
+    <p class="muted" data-t="paused_note"></p>
+    <button id="resume" class="primary" data-t="resume"></button>
+    <button id="paused-close" class="secondary" data-t="close"></button>
+  </section>
+
+  <section id="finished" class="screen hidden">
+    <div class="done-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14"/></svg>
+    </div>
+    <h2 class="center" data-t="done"></h2>
+    <p id="summary" class="muted center"></p>
+    <ol id="steps" class="steps"></ol>
+    <details id="failures" class="failures hidden">
+      <summary id="failures-title"></summary>
+      <ul id="failures-list"></ul>
+    </details>
+    <p class="muted small" data-t="auto_note"></p>
+    <button id="finished-close" class="secondary" data-t="close"></button>
+  </section>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 data-t="stop_title"></h2>
+      <p class="muted" data-t="stop_text"></p>
+      <button id="stop-close" class="primary" data-t="stop_and_close"></button>
+      <button id="keep-going" class="secondary" data-t="keep_going"></button>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

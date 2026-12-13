@@ -1,0 +1,25 @@
+Third-party components
+======================
+
+Kontakt for REAPER is free software under the MIT License (see LICENSE). It bundles:
+
+- kontakt-loader.exe, built with the Steinberg VST3 SDK 3.8.1 (https://github.com/steinbergmedia/vst3sdk),
+  MIT License (full text below).
+- The window: pywebview (BSD-3-Clause) on Microsoft Edge WebView2, with pythonnet, clr_loader, cffi,
+  pycparser, bottle, proxy_tools and typing_extensions (full texts below). pywebview ships
+  Microsoft.Web.WebView2.Core.dll, Microsoft.Web.WebView2.WinForms.dll and WebView2Loader.dll from the
+  Microsoft WebView2 SDK, redistributable under Microsoft's BSD-style license
+  (https://www.nuget.org/packages/Microsoft.Web.WebView2/). The WebView2 Runtime itself is part of Windows.
+- The Python 3.12 runtime and standard library, Python Software Foundation License; it includes OpenSSL
+  (Apache-2.0), libffi (MIT), SQLite (public domain), bzip2 and xz (full texts below).
+- The PyInstaller bootloader that starts the .exe files: GPL-2.0-or-later with the PyInstaller exception,
+  which allows it in programs under any license (https://pyinstaller.org/en/stable/license.html).
+- Microsoft Visual C++ runtime (VCRUNTIME140*.dll) and Universal C Runtime (api-ms-win-*.dll, ucrtbase.dll),
+  redistributable under the Microsoft Visual Studio license terms.
+
+Kontakt is a product and trademark of Native Instruments GmbH. REAPER is a trademark of Cockos Incorporated.
+VST is a registered trademark of Steinberg Media Technologies GmbH. This project is not affiliated with or
+endorsed by them. It only hosts the Kontakt copy installed by the user and contains no part of Kontakt or of
+any sample library.
+
+--- Steinberg VST3 SDK license ---

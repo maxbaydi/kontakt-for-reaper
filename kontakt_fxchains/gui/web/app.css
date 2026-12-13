@@ -1,0 +1,86 @@
+:root {
+  --bg: #f5f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: rgba(0, 0, 0, 0.08);
+  --accent: #2f6fde; --accent-hover: #255cc0; --ok: #1f8f5f; --warn: #b26a00; --danger: #c43c32;
+  --track: rgba(0, 0, 0, 0.07); --radius: 10px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e; --card: #26262a; --text: #f2f2f4; --muted: #a1a1a8; --line: rgba(255, 255, 255, 0.09);
+    --accent: #4d8bf5; --accent-hover: #6a9ff7; --ok: #46c08a; --warn: #e0a040; --danger: #ef6a60;
+    --track: rgba(255, 255, 255, 0.1);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+body { font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; }
+main { padding: 22px 24px; max-width: 520px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+h1 { font-size: 19px; font-weight: 600; margin: 0; }
+h2 { font-size: 17px; font-weight: 600; margin: 4px 0 14px; }
+p { margin: 6px 0; }
+.logo { width: 42px; height: 42px; flex: none; }
+.logo-bg { fill: var(--accent); }
+.logo-key { fill: #fff; }
+.logo-black { fill: #1d1d1f; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.center { text-align: center; }
+.hidden { display: none !important; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+.label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; }
+.label-row .link { font-size: 12px; }
+.search { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; margin: 2px 0 8px; outline: none; }
+.search:focus { border-color: var(--accent); }
+.loading { display: flex; justify-content: center; padding: 80px 0; }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--track); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); flex: none; }
+.status.ok { background: var(--ok); }
+.libraries { max-height: 216px; overflow-y: auto; margin: 0 -4px; }
+.library { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+.library:hover { background: var(--track); }
+.library input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.library .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library .count { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.library .count.ready { color: var(--ok); }
+button { font: inherit; border-radius: var(--radius); cursor: pointer; transition: background 0.15s, transform 0.05s; }
+button:active { transform: scale(0.98); }
+button.primary { width: 100%; border: none; background: var(--accent); color: #fff; font-weight: 600; padding: 12px; margin: 8px 0; }
+button.primary:hover { background: var(--accent-hover); }
+button.primary:disabled { opacity: 0.5; cursor: default; transform: none; }
+button.secondary, .buttons button { width: 100%; background: transparent; color: var(--text); border: 1px solid var(--line); padding: 10px; margin: 4px 0; }
+button.secondary:hover, .buttons button:hover { background: var(--track); }
+button.link { background: none; border: none; color: var(--accent); padding: 2px 4px; }
+button.link:hover { text-decoration: underline; }
+.buttons { display: flex; gap: 10px; margin-top: 16px; }
+.toggle { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.toggle input { display: none; }
+.switch { width: 34px; height: 20px; border-radius: 10px; background: var(--track); position: relative; flex: none; transition: background 0.15s; }
+.switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: left 0.15s; }
+.toggle input:checked + .switch { background: var(--accent); }
+.toggle input:checked + .switch::after { left: 17px; }
+.error { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+.counter { font-size: 30px; font-weight: 600; }
+.counter .muted { font-size: 15px; font-weight: 400; }
+.bar { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; margin: 10px 0 8px; }
+.bar div { height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width 0.4s ease; }
+.current { font-size: 13px; color: var(--muted); min-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-progress { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; font-size: 12.5px; max-height: 170px; overflow-y: auto; }
+.library-progress div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--muted); }
+.library-progress div.active { color: var(--text); }
+.library-progress div.complete span:last-child { color: var(--ok); }
+.done-mark { display: flex; justify-content: center; margin: 14px 0 4px; }
+.done-mark svg { width: 56px; height: 56px; }
+.done-mark circle { fill: color-mix(in srgb, var(--ok) 14%, transparent); stroke: var(--ok); stroke-width: 2; }
+.done-mark path { fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.steps { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 12px 34px; margin: 16px 0 10px; }
+.steps li { padding: 3px 0; }
+.failures { font-size: 12.5px; margin: 8px 0; }
+.failures summary { color: var(--warn); cursor: pointer; }
+.failures ul { padding-left: 18px; max-height: 120px; overflow-y: auto; color: var(--muted); }
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.modal-card { background: var(--card); border-radius: 16px; padding: 20px; max-width: 360px; width: 100%; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }

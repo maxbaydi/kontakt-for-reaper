@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.chunk
+native/third_party/
+native/build/
+/dist/
+/build/
+# local working notes (plans, lessons) stay on the developer's machine
+/tasks/

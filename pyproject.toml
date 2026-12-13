@@ -1,0 +1,35 @@
+[project]
+name = "kontakt-fxchains"
+version = "1.1.0"
+description = "Every Kontakt instrument in REAPER's FX browser: one-click setup, updates itself when REAPER starts"
+requires-python = ">=3.12"
+dependencies = ["pywebview>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+kontakt-fxchains = "kontakt_fxchains.cli:main"
+
+[tool.setuptools.package-data]
+kontakt_fxchains = ["templates/*.json", "lua/*.lua", "gui/web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Russian user-facing text
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["kontakt_fxchains", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"kontakt_fxchains/i18n.py" = ["E501"]  # user-facing sentences stay on one line
